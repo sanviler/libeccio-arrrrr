@@ -1,0 +1,54 @@
+/* Arrrrr!!: legno, pergamena, oro e turchese. I titoli usano Pirata One (OFL), al posto del Bodoni del core */
+@font-face{font-family:'Bodoni Moda';font-weight:400 900;font-style:normal;src:url(font/pirata.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-weight:400 900;font-style:italic;src:url(font/pirata.woff2) format('woff2')}
+:root{--ink:#1b0f0e;--panel:#2b1812f2;--panel2:#4a2b1a;--line:#8b5a32;--mute:#d3ad86;--bone:#f8ead0;--yellow:#ffb52e;--red:#ff6b50;--green:#3cc4ae}
+html,body{background:#170b0a}
+h1,h2,h3{font-weight:400;letter-spacing:.01em}h2{font-size:38px}h3{font-size:26px}
+button:hover:not(:disabled){background:#64391f}
+button.pri{color:#2b1203}button.pri:hover:not(:disabled){background:#ffc95e}
+button.dan{color:#ffc0b0}
+.panel{border:2px solid var(--line);box-shadow:inset 0 0 0 4px #1b0f0e,inset 0 0 0 5px #8b5a3266}
+#logo h1{font-size:176px;line-height:.9;letter-spacing:0;color:#ffcf5a;text-shadow:0 5px 0 #7a1f1a,0 9px 26px #1b0510cc}
+#logo{top:66px}#logo p{text-shadow:0 2px 8px #1b0510}
+#menu{top:330px}#menu button{text-shadow:0 2px 6px #1b0510}#menu button:hover:not(:disabled),#menu button:focus-visible{background:#1b0f0e99}
+#top{background:#24120df5}#nav{background:#24120df5}
+#top .op{font-size:26px;font-style:normal}
+#ph i{background:#5a3820}
+.act{background:#321a10ee}
+.node .f{background:#4a2b1a center/cover;font-size:44px}
+#tr div{background:#1f110c}
+.sp{background:#1f110c;border:1px solid #5a3820}
+.ce.on{background:#6b3f22}
+#modal{background:#170b0acc}
+.dlg{background:#331b11;border:2px solid var(--line)}
+.dlg.tel{background:#efd9a6 radial-gradient(circle at 12% 90%,#c99a5555,transparent 40%),radial-gradient(circle at 92% 8%,#c99a5566,transparent 36%);background-color:#efd9a6;color:#3a1a10;border-top-color:#b5361f}
+.dlg.tel .mute{color:#7a4a28}.dlg.tel.bad{border-top-color:#1b0f0e}
+.dlg.tel button:not(.pri){color:#3a1a10;background:#dcbb7c;border-color:#a87a42}
+.dlg.tel .yel{color:#8a4a08}.dlg.tel .red{color:#a8281a}.dlg.tel .grn{color:#0f6a5c}
+.clue{border-top:1px solid #a8794a66}
+textarea{background:#1f110c}
+.pips i{background:#6b4326}
+.log{border-bottom:1px solid #5a3820}
+.trc i{background:#5a3820}.tk i{background:#1f110c}
+/* sulla pergamena i nomi dei porti sono a inchiostro */
+.pin{color:#3a1608;font-size:19px;text-shadow:0 0 3px #f3dfae,0 0 6px #f3dfae,0 0 9px #f3dfae}
+.pin i{border-color:#5a2410;background:#f3dfae}.pin:hover i,.pin.on i{border-color:#c21f14}.pin.here i{background:#c21f14;border-color:#5a2410}.pin small{color:#a01a10;font-weight:600}.pin small.red{color:#a01a10}.pin.off{opacity:.7}
+.rosa svg path[fill="#234754"]{fill:#6b3f22}.rosa svg path[fill="#3f7d66"]{fill:#2a8d7e}.rosa svg circle{stroke:#8b5a32}
+/* telefono */
+.m h2{font-size:29px}.m h3{font-size:23px}
+.m .foot{background:linear-gradient(transparent,#2b1812 35%)}
+.m #logo h1{font-size:84px}.m #logo{top:6px}.m #menu button{background:#1b0f0eb8}.m.port #logo{top:34px}.m.port #logo h1{font-size:122px}
+.m #menu{top:134px}.m.port #menu{top:auto}
+.m .mlist{background:#24120dee}.m .rosa{background:#24120dcc}.m .pk,.m #kb{background:#2b1812}
+.m .pin{font-size:15px}
+.t .tb{background:#2b1812b8;border:2px solid #d3ad86aa}.t .tb:hover:not(:disabled){background:#2b1812b8}.t .tb.d,.t .tb.d:hover{color:#2b1203}
+#stk::before{border:2px solid #d3ad8688;background:#2b181266}#stk b{background:#f8ead088;border:2px solid #f8ead0}
+.m.port #top .op{display:none}.m.port #top{justify-content:space-between}
+/* tasti del duello: guardie a sinistra, affondo a destra */
+.t .tb.gu1,.t .tb.gu2,.t .tb.gu3{left:22px;width:78px;height:78px;font-size:19px}.t .tb.gu1{bottom:206px}.t .tb.gu2{bottom:114px}.t .tb.gu3{bottom:22px}
+.t .tb.a5{right:92px;bottom:176px}
+@media (max-height:330px),(max-width:330px){.t .tb.gu1,.t .tb.gu2,.t .tb.gu3{width:66px;height:66px}.t .tb.gu1{bottom:160px}.t .tb.gu2{bottom:86px}.t .tb.gu3{bottom:12px}}
+/* azioni non disponibili: leggibili, senza il fondale che traspare */
+.acts .act:disabled{opacity:1;background:#2a1710f2;border-color:#5a3820}.acts .act:disabled b,.acts .act:disabled span,.acts .act:disabled small{color:#a58362}
+/* telefono in orizzontale: le quattro doti stanno nella scheda */
+.m:not(.port) .ag{grid-template-columns:62px 1fr}.m:not(.port) .ag img{width:62px}.m:not(.port) .ag h3{font-size:17px}.m:not(.port) .ag .pips i{width:7px;height:7px;margin-left:2px}

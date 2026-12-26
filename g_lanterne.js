@@ -1,0 +1,29 @@
+/* ==== LANTERNE IN RADA: stessa prova del core (riconosci il ritmo, seguilo, nasconditi), altra scena: quattro navi che si parlano a lampi ==== */
+Radio.row=function(){};
+const avvioLanterne=Radio.start;
+Radio.start=function(o,cb){avvioLanterne.call(this,o,cb);const r=new RNG(o.seed+9);this.nv=this.ch.map((c,i)=>({y:[.40,.30,.44,.34][i],s:r.range(.30,.38)*[1,.82,1.06,.9][i],d:r.chance(.5)?1:-1}));};
+Radio.draw=function(ctx){const t=this.t,{x0,y0,w,h}=this.geo(),R=x0+w,B=y0+h,hz=y0+h*.52;
+  const g=ctx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#120a2a');g.addColorStop(.6,'#2a1748');g.addColorStop(1,'#6e2f5c');ctx.fillStyle=g;ctx.fillRect(0,0,W,hz+2);ctx.fillStyle='#ffe9c0';for(let i=0;i<90;i++){ctx.globalAlpha=.25+.5*Math.abs(Math.sin(t*.8+i*1.7));ctx.fillRect((i*173.3)%W,(i*61.7)%(hz-10),1.7,1.7);}ctx.globalAlpha=1;
+  const lx=W*.84,ly=hz*.52;let q=ctx.createRadialGradient(lx,ly,10,lx,ly,130);q.addColorStop(0,'rgba(255,240,200,.4)');q.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=q;ctx.fillRect(lx-130,ly-130,260,260);ctx.fillStyle='#ffeec4';ctx.beginPath();ctx.arc(lx,ly,26,0,TAU);ctx.fill();ctx.fillStyle='rgba(190,150,110,.35)';ctx.beginPath();ctx.arc(lx-8,ly-5,6,0,TAU);ctx.arc(lx+9,ly+8,4,0,TAU);ctx.fill();
+  ctx.fillStyle='#1c0f30';ctx.beginPath();ctx.moveTo(0,hz+2);for(let x=0;x<=W;x+=24)ctx.lineTo(x,hz-12-18*Math.sin(x*.006+1)-9*Math.sin(x*.021));ctx.lineTo(W,hz+2);ctx.fill();
+  const scena=(z)=>{const L=[{x:lx,w:34,c:'#ffeec4',a:.4}];for(const[i,c]of this.ch.entries()){const u=this.fx(c,t+60),on=c.p[Math.floor((t+60)*5)%c.p.length];if(on)L.push({x:x0+u*w,w:13,c:'#ffb52e',a:.75});}MARE=['#1d3a5a','#07131f'];seaBand(ctx,hz,t,'rgba(200,220,240,.13)',L);MARE=['#17898a','#07343f'];
+    for(const[i,c]of this.ch.entries()){const n=this.nv[i],u=this.fx(c,t+60),x=x0+u*w,y=hz+h*(n.y-.24),s=n.s*(h/370)*1.05,on=c.p[Math.floor((t+60)*5)%c.p.length];veliero(ctx,x+4*s*n.d,y,s,t+i*2,{dir:n.d,scafo:'#0d0714',vela:'#2a1838',luce:'#5a3a68',teschio:false,finestre:'#7a4a2a'});const ey=y-94*s-14;
+      const G1=ctx.createRadialGradient(x,ey,1,x,ey,on?44:13);G1.addColorStop(0,on?'rgba(255,215,110,.95)':'rgba(255,170,80,.35)');G1.addColorStop(1,'rgba(255,170,60,0)');ctx.fillStyle=G1;ctx.fillRect(x-44,ey-44,88,88);ctx.fillStyle=on?'#fff6d0':'#6a4030';ctx.beginPath();ctx.arc(x,ey,on?6:4,0,TAU);ctx.fill();}};
+  scena();
+  /* luce rossa della ronda */
+  for(const s of this.sweeps){const x=x0+s.x*w,gg=ctx.createLinearGradient(x-60,0,x+60,0);gg.addColorStop(0,'rgba(255,70,40,0)');gg.addColorStop(.5,'rgba(255,80,50,.55)');gg.addColorStop(1,'rgba(255,70,40,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.moveTo(x-8,y0+h*.1);ctx.lineTo(x+8,y0+h*.1);ctx.lineTo(x+52,B);ctx.lineTo(x-52,B);ctx.fill();ctx.fillStyle='#ff6b50';ctx.beginPath();ctx.arc(x,y0+h*.1,8,0,TAU);ctx.fill();}
+  /* cannocchiale: fascia di mira e bordi d'ottone */
+  const bw=this.w?this.w*w:24,buona=this.tune>.6&&this.who,col=!this.on?'#8b7a66':buona?(this.who.real?PAL.green:PAL.red):PAL.yellow,oy=y0+h*.46,rx=Math.max(bw+20,46),ry=h*.36;
+  ctx.fillStyle=this.on?'rgba(10,4,16,.44)':'rgba(10,4,16,.80)';ctx.beginPath();ctx.rect(0,0,W,B+6);ctx.ellipse(this.x,oy,rx,ry,0,0,TAU,true);ctx.fill();if(!this.on){ctx.fillStyle='rgba(20,8,10,.72)';ctx.beginPath();ctx.ellipse(this.x,oy,rx,ry,0,0,TAU);ctx.fill();}
+  ctx.strokeStyle='#5a3414';ctx.lineWidth=12;ctx.beginPath();ctx.ellipse(this.x,oy,rx+5,ry+5,0,0,TAU);ctx.stroke();ctx.strokeStyle='#e0a840';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(this.x,oy,rx+4,ry+4,0,0,TAU);ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(this.x-bw,oy-ry*.8);ctx.lineTo(this.x-bw,oy+ry*.8);ctx.moveTo(this.x+bw,oy-ry*.8);ctx.lineTo(this.x+bw,oy+ry*.8);ctx.stroke();
+  vignette(ctx,.45);
+  /* pergamena con ritmo e tempo */
+  ctx.fillStyle='rgba(43,22,14,.92)';ctx.fillRect(x0-14,y0-66,w+28,44);ctx.textAlign='left';ctx.fillStyle=PAL.bone;ctx.font='500 17px "Barlow"';ctx.fillText(tx('radio.draw.1'),x0,y0-38);const p=this.ch[this.real].p;for(let i=0;i<30;i++){const on=p[(Math.floor(t*5)+i)%p.length];ctx.fillStyle=on?PAL.yellow:'#5a3820';ctx.beginPath();ctx.arc(x0+152+i*11,y0-44,on?5:3,0,TAU);ctx.fill();}
+  ctx.textAlign='right';ctx.fillStyle=this.left<15?PAL.red:PAL.bone;ctx.fillText(tx('radio.draw.2',Math.ceil(this.left)),R,y0-38);ctx.textAlign='left';
+  ctx.fillStyle='#2b1812';ctx.fillRect(0,B+6,W,H-B-6);ctx.fillStyle='#8b5a32';ctx.fillRect(0,B+6,W,3);
+  const bl=(w-40-(TOUCH&&COMPACT?100:0))/2,bar=(x,l,v,c)=>{ctx.fillStyle=PAL.bone;ctx.font='500 16px "Barlow"';ctx.fillText(l,x,B+32);ctx.fillStyle='#120806';ctx.fillRect(x,B+42,bl,14);ctx.fillStyle=c;ctx.fillRect(x,B+42,bl*clamp(v,0,1),14);};bar(x0,tx('radio.draw.3',Math.floor(this.q*100)),this.q,PAL.green);bar(x0+bl+40,tx('radio.draw.4'),this.exp,PAL.red);
+  ctx.font='500 17px "Barlow Condensed"';ctx.fillStyle='#f3dca8';const n=Math.floor(this.q*this.words.length);ctx.fillText(this.words.slice(Math.max(0,n-13),n).join(' ')||'...',x0,B+84);
+  ctx.textAlign='center';if(this.mt>0){ctx.fillStyle=PAL.yellow;ctx.font='500 18px "Barlow"';ctx.fillText(this.msg,W/2,B+112);}if(!TOUCH){ctx.font='500 15px "Barlow"';ctx.fillStyle='rgba(248,234,208,.85)';ctx.fillText(tx('radio.draw.5'),W/2,680);}
+  if(this.over){ctx.fillStyle=`rgba(23,11,10,${clamp(this.over,0,1)*.85})`;ctx.fillRect(0,0,W,H);ctx.fillStyle=this.end==='ok'?PAL.yellow:PAL.red;ctx.font='400 64px "Bodoni Moda"';ctx.fillText({ok:tx('radio.draw.6'),scoperto:tx('radio.draw.7'),tempo:tx('radio.draw.8')}[this.end],W/2,H/2);}};
+/* suono: niente fruscio di radio. Risacca, e un tamburo smorzato quando il ritmo e' nel cannocchiale */
+Audio_.radio=function(q,on){this.rain(on===false&&q===0&&S.mission&&S.mission.over?0:.03);const c=this.ctx,on2=on&&q>.55;if(on2&&!this._batt){const t=c&&c.currentTime;if(c){this.tone(190,t,.13,{type:'triangle',g:.22,to:110});this.hiss(t,.05,{f:900,g:.06});}}this._batt=on2;};

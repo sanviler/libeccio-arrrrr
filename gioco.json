@@ -1,0 +1,16 @@
+{
+ "id":"arrrrr",
+ "nome":"Libeccio - Arrrrr!!",
+ "titolo":"Arrrrr!!",
+ "nomeBreve":"Arrrrr!!",
+ "file":"Arrrrr.html",
+ "versione": "1.0",
+ "descrizione":"Arrrrr!!, videogioco originale di pirati e indagini nei Caraibi del 1560, per PC, telefono e tablet. Si smaschera una congiura contro la Fratellanza tra dodici porti, con lanterne da spiare, lettere cifrate, inseguimenti a vela, incursioni nei palazzi, duelli di spada e tesori sepolti. Grafica disegnata dal codice, musica e suoni sintetizzati, tastiera e mouse oppure comandi touch.",
+ "salvataggi":"arrrrr.",
+ "cache":"arrrrr-",
+ "sfondo":"#170b0a",
+ "nomi":{"capo":"Timoniere","rivale":"Corsaro","agenzia":"Fratellanza","ufficio":"Fratellanza","direzione":"Mamma Burrasca"},
+ "colori":{"ink":"#1b0f0e","deep":"#2b1812","sea":"#0f6f74","line":"#7a4d2b","mute":"#cda67e","bone":"#f8ead0","yellow":"#ffb52e","red":"#ea4a33","green":"#3cc4ae"},
+ "moduli":{},
+ "rivaleDalCaso":1
+}
